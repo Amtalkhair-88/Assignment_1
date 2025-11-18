@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Upload Vet Notes";
+}
+
+<h1>Upload Vet Notes</h1>
+
+<h4>Upload Veterinary Notes from File</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Upload" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label class="control-label">Select Pet</label>
+                <select name="petId" class="form-control" asp-items="ViewBag.PetId">
+                    <option value="">-- Select Pet --</option>
+                </select>
+                <span class="text-danger">@Html.ValidationMessage("petId")</span>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label">Vet Notes File (.txt only)</label>
+                <input type="file" name="vetNotesFile" class="form-control" accept=".txt" />
+                <small class="form-text text-muted">Select a .txt file containing veterinary notes</small>
+                <span class="text-danger">@Html.ValidationMessage("vetNotesFile")</span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Upload" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

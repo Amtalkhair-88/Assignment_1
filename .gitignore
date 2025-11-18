@@ -1,0 +1,13 @@
+# .NET Core
+bin/
+obj/
+.vs/
+
+# Configuration files
+appsettings.json
+appsettings.*.json
+
+# Database files
+*.mdf
+*.ldf
+*.db
